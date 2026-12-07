@@ -1,0 +1,17 @@
+The enctype attribute used to specify the encoding type of an html form, where the form includes binary data, audio files or image files...
+For multiple files upload an array is used. <input type='file' name ='files[]' id='files' multiple>
+
+
+'OPTIONS': {
+            'context_processors': [
+                'django.template.context_processors.request',
+                'django.contrib.auth.context_processors.auth',
+                'django.contrib.messages.context_processors.messages',
+            ],
+}
+
+context_processors.request: makes the request object available in every template, so we can write {{ request.path }} or {{ request.user }}.
+
+auth.context_processors.auth: adds users (logged in user or annonymous users) and the user's permissions. That's why {% if user.is_authenticated %} works in our 'home.html' or 'login.html' without our view passing user.
+
+messages.context_processors.messages: adds messages, which hold the flash massages from message.success (request). This will display with {% for message in messages %}. 
